@@ -10,6 +10,7 @@ const linksProjectUuid = '46bbec38-6cae-4228-96ed-f79cf20fca37'
 
 const announceSound = new Audio('audio/announce.wav')
 const focusModeSound = new Audio('audio/silence.mp3')
+const keepAwakeVideo = document.createElement('video')
 
 
 // Elements ---
@@ -262,7 +263,9 @@ function getRandomExercise() {
 }
 
 function playAnnouncement() {
-    announceSound.play();
+    // webOS plays one media element at a time, so pause the keep-awake video meanwhile
+    keepAwakeVideo.pause();
+    announceSound.play().catch(resumeKeepAwake);
 }
 
 
@@ -509,19 +512,23 @@ function keepAwake() {
         })
     }
 
-    const video = document.createElement('video')
-    video.muted = true
-    video.loop = true
-    video.playsInline = true
-    video.src = 'videos/keep-awake.mp4'
-    video.className = 'keep-awake'
-    document.body.append(video)
+    keepAwakeVideo.muted = true
+    keepAwakeVideo.loop = true
+    keepAwakeVideo.playsInline = true
+    keepAwakeVideo.src = 'videos/keep-awake.mp4'
+    keepAwakeVideo.className = 'keep-awake'
+    document.body.append(keepAwakeVideo)
 
     // autoplay may be blocked until the first interaction
-    const play = () => video.play().catch(() => { })
-    play()
-    document.addEventListener('click', play)
-    document.addEventListener('keyup', play)
+    resumeKeepAwake()
+    document.addEventListener('click', resumeKeepAwake)
+    document.addEventListener('keyup', resumeKeepAwake)
+    announceSound.addEventListener('ended', resumeKeepAwake)
+}
+
+function resumeKeepAwake() {
+    if (!announceSound.paused) return
+    keepAwakeVideo.play().catch(() => { })
 }
 
 
