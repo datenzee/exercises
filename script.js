@@ -496,6 +496,35 @@ function toggleFocusMode() {
 }
 
 
+// Keep Awake ---
+
+// TV browsers (LG webOS) start the screensaver unless media is playing, so loop an
+// invisible muted video, plus Wake Lock where supported.
+function keepAwake() {
+    if (navigator.wakeLock) {
+        const requestWakeLock = () => navigator.wakeLock.request('screen').catch(() => { })
+        requestWakeLock()
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') requestWakeLock()
+        })
+    }
+
+    const video = document.createElement('video')
+    video.muted = true
+    video.loop = true
+    video.playsInline = true
+    video.src = 'videos/keep-awake.mp4'
+    video.className = 'keep-awake'
+    document.body.append(video)
+
+    // autoplay may be blocked until the first interaction
+    const play = () => video.play().catch(() => { })
+    play()
+    document.addEventListener('click', play)
+    document.addEventListener('keyup', play)
+}
+
+
 // Utilities ---
 
 function fetchWizardPreview(projectUuid) {
@@ -550,6 +579,7 @@ function clearUrlParams() {
 
 window.onload = () => {
     initVideoLinks()
+    keepAwake()
 
     const urlParams = new URLSearchParams(window.location.search);
     const video = urlParams.get('video');

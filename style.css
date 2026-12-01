@@ -261,3 +261,64 @@ html, body {
 .ms-1 {
     margin-left: 3rem !important;
 }
+
+.keep-awake {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 1px;
+    height: 1px;
+    opacity: 0.01;
+    pointer-events: none;
+}
+
+
+/* Landscape (TV): content on the left, timer on the right */
+
+@media (orientation: landscape) {
+    html, body {
+        flex-direction: row;
+    }
+
+    .timer {
+        width: 100%;
+    }
+
+    .content {
+        height: 100vh;
+        width: 50vw;
+    }
+
+    .content-release {
+        width: 80vw;
+    }
+
+    .content + .timer-wrapper {
+        height: 100vh;
+        width: 50vw;
+    }
+
+    .content + .timer-wrapper .timer {
+        font-size: 10vw;
+    }
+
+    .content-release + .timer-wrapper {
+        width: 20vw;
+    }
+
+    .content-release + .timer-wrapper .timer {
+        font-size: 4vw;
+    }
+
+    /* keep the controls over the timer, not over the content */
+    .content ~ .controls {
+        right: 0;
+        width: 50vw;
+        flex-wrap: wrap;
+        row-gap: 1rem;
+    }
+
+    .content-release ~ .controls {
+        width: 20vw;
+    }
+}
