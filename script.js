@@ -8,7 +8,7 @@ const releaseChecklistProjectUuid = '4e495d94-9e25-43d9-8426-4d8051521b7f'
 const musicProjectUuid = 'cce273dc-fef5-4093-aed5-6186850cd040'
 const linksProjectUuid = '46bbec38-6cae-4228-96ed-f79cf20fca37'
 
-const announceSound = new Audio('audio/announce.wav')
+let announceSound = new Audio('audio/announce.wav')
 const focusModeSound = new Audio('audio/silence.mp3')
 const keepAwakeVideo = document.createElement('video')
 
@@ -265,6 +265,9 @@ function getRandomExercise() {
 function playAnnouncement() {
     // webOS plays one media element at a time, so pause the keep-awake video meanwhile
     keepAwakeVideo.pause();
+    // a fresh element each time: webOS may not replay one that has already ended
+    announceSound = new Audio('audio/announce.wav');
+    announceSound.addEventListener('ended', resumeKeepAwake);
     announceSound.play().catch(resumeKeepAwake);
 }
 
@@ -523,7 +526,6 @@ function keepAwake() {
     resumeKeepAwake()
     document.addEventListener('click', resumeKeepAwake)
     document.addEventListener('keyup', resumeKeepAwake)
-    announceSound.addEventListener('ended', resumeKeepAwake)
 }
 
 function resumeKeepAwake() {
