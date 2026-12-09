@@ -317,7 +317,7 @@ function initReleaseChecklist(skipRemove = false) {
 }
 
 function openReleaseWebsocket() {
-    const wsUrl = `wss://${wizard}/wizard-api/projects/${releaseChecklistProjectUuid}/websocket`
+    const wsUrl = `wss://${wizard}/api/projects/${releaseChecklistProjectUuid}/websocket`
 
     releaseWebsocket = new WebSocket(wsUrl)
     releaseWebsocket.addEventListener('message', (event) => {
@@ -537,7 +537,7 @@ function resumeKeepAwake() {
 // Utilities ---
 
 function fetchWizardPreview(projectUuid) {
-    const releaseChecklistUrl = `https://${wizard}/wizard-api/projects/${projectUuid}/documents/preview`;
+    const releaseChecklistUrl = `https://${wizard}/api/projects/${projectUuid}/documents/preview`;
 
     const fetchPreview = () => fetch(releaseChecklistUrl).then(r => r.json());
 
